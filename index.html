@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f0e8">
+  <meta name="description" content="Find out what survived your move from Notion to Obsidian. Compare locally, with evidence.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' data: blob:; connect-src 'self'">
+  <title>Exit Drill — Workspace migration audit</title>
+</head>
+<body>
+  <a class="skip" href="#audit">Skip to audit</a>
+  <header class="site-head">
+    <a class="brand" href="#top" aria-label="Exit Drill home"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="currentColor"/><path d="M7 8h6l7 6-7 6H7m1-6h11" stroke="#eaffe2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Exit Drill</a>
+    <nav class="top-nav" aria-label="Primary">
+      <a href="#sample-files">Sample files</a>
+      <a href="#audit">Workbench</a>
+      <a href="#how-it-works">How it works</a>
+    </nav>
+    <span class="local"><span></span> Runs on this device</span>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-body">
+        <p class="eyebrow"><span></span> Workspace migration audit</p>
+        <h1 id="hero-title">Move your notes.<br><em>Know what made it.</em></h1>
+        <p class="intro">Compare a Notion export with an Obsidian vault to see which pages, links, and attachments made the move.</p>
+        <div class="hero-actions">
+          <button type="button" id="demo" class="btn secondary"><span aria-hidden="true">▷</span> Try sample audit</button>
+          <a class="hero-link" href="#audit">Open workbench <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="sample-note">No account required. The sample uses synthetic data.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 440 314" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" stroke="#d6dbca" stroke-width="1"/></pattern></defs>
+          <rect x="8" y="8" width="424" height="298" rx="22" fill="#e8eddd" stroke="#ccd4bf"/>
+          <rect x="25" y="24" width="390" height="266" rx="12" fill="url(#grid)"/>
+          <circle cx="220" cy="155" r="107" stroke="#cfd9c4"/><circle cx="220" cy="155" r="82" stroke="#cfd9c4"/>
+          <path d="M120 154h200" stroke="#8aa582" stroke-width="1.8" stroke-dasharray="4 7"/>
+          <g transform="translate(68 77) rotate(-12 62 75)"><rect x="5" y="9" width="117" height="144" rx="12" fill="#c4d0bb"/><rect width="117" height="144" rx="12" fill="#fffdf5" stroke="#aebda5"/><rect x="16" y="16" width="28" height="23" rx="5" fill="#e7ecdf"/><path d="M22 31v-8l8 8v-8" stroke="#28513b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 58h80m-80 15h64m-64 15h73m-73 25h40" stroke="#c2cabb" stroke-width="3" stroke-linecap="round"/></g>
+          <g transform="translate(253 79) rotate(11 56 68)"><rect x="6" y="8" width="117" height="144" rx="12" fill="#aac4a2"/><rect width="117" height="144" rx="12" fill="#ddf3ca" stroke="#9dbb91"/><path d="m17 31 6-14 10 5 6 12-14 8z" fill="#3e6848"/><path d="M17 57h80m-80 15h64m-64 15h73m-73 25h40" stroke="#9fba92" stroke-width="3" stroke-linecap="round"/></g>
+          <circle cx="221" cy="153" r="29" fill="#1a3c2c" stroke="#f7faf1" stroke-width="3"/><path d="m209 153 8 8 15-17" stroke="#d9f8bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M44 264h69m218 0h65" stroke="#c0cbb7"/><text x="44" y="254" fill="#48634c" font-size="10" font-family="monospace" letter-spacing="2">01 / SOURCE</text><text x="310" y="254" fill="#48634c" font-size="10" font-family="monospace" letter-spacing="2">02 / VAULT</text>
+        </svg>
+      </div>
+    </section>
+    <section class="sample-kit" id="sample-files" aria-labelledby="sample-title">
+      <div class="sample-copy">
+        <p class="eyebrow"><span></span> Practice kit</p>
+        <h2 id="sample-title">Notion not required.</h2>
+        <p>Want to try the full file-picker flow? Download both ZIPs, leave them zipped, then choose them under Source and Destination.</p>
+        <p class="sample-hindi" lang="hi">दोनों ZIP डाउनलोड करो। पहली Source में, दूसरी Destination में चुनो। फिर Run comparison दबाओ।</p>
+      </div>
+      <div class="sample-downloads">
+        <button type="button" id="download-sample-source" class="sample-file" aria-label="Download sample Notion ZIP">
+          <span class="zip-icon" aria-hidden="true">01</span><span class="zip-label">Download sample Notion ZIP<small>Source · HTML export</small></span><span class="zip-arrow" aria-hidden="true">↓</span>
+        </button>
+        <button type="button" id="download-sample-target" class="sample-file" aria-label="Download sample Obsidian ZIP">
+          <span class="zip-icon" aria-hidden="true">02</span><span class="zip-label">Download sample Obsidian ZIP<small>Destination · Markdown vault</small></span><span class="zip-arrow" aria-hidden="true">↓</span>
+        </button>
+      </div>
+    </section>
+    <section class="workbench" id="audit" aria-labelledby="audit-title">
+      <div class="section-head"><div><p class="eyebrow"><span></span> 01 / Setup</p><h2 id="audit-title">Set up your audit</h2></div><button type="button" id="clear" class="btn text" disabled>Clear audit</button></div>
+      <div class="input-grid">
+        <div class="input-card">
+          <p class="card-tag"><b>01</b> Source</p><h3>Notion export</h3>
+          <p>Choose an HTML export ZIP from Notion.</p>
+          <div class="choose-row"><label class="file-btn"><input id="source" type="file" accept=".zip,application/zip" aria-label="Choose Notion ZIP"><span>Choose Notion ZIP</span></label></div>
+          <p class="selection" id="source-choice">No file selected</p>
+        </div>
+        <div class="input-card">
+          <p class="card-tag"><b>02</b> Destination</p><h3>Obsidian vault</h3>
+          <p>Choose a vault ZIP or its folder.</p>
+          <div class="choose-row">
+            <label class="file-btn"><input id="target" type="file" accept=".zip,application/zip" aria-label="Choose vault ZIP"><span>Choose vault ZIP</span></label>
+            <label class="file-btn"><input id="folder" type="file" webkitdirectory multiple aria-label="Choose vault folder"><span>Choose vault folder</span></label>
+          </div>
+          <p class="selection" id="target-choice">No files selected</p>
+        </div>
+      </div>
+      <div class="action-row">
+        <p class="privacy"><svg viewBox="0 0 20 20" aria-hidden="true"><rect fill="none" stroke="currentColor" x="4.5" y="8.5" width="11" height="8" rx="2"/><path d="M7 8V6a3 3 0 1 1 6 0v2" fill="none" stroke="currentColor"/></svg> Files stay in this browser. Nothing is uploaded.</p>
+        <button type="button" class="btn primary" id="compare" disabled>Run comparison <span aria-hidden="true">→</span></button>
+      </div>
+      <p id="state" class="visually-hidden" role="status" aria-live="polite"></p>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+    <section class="workbench results" id="results" aria-labelledby="report-title" hidden>
+      <div class="section-head"><div><p class="eyebrow"><span></span> 02 / Results</p><h2 id="report-title" tabindex="-1">Audit report</h2><p id="summary" class="report-summary"></p></div><div class="export-buttons"><button id="download-json" type="button" class="btn secondary">Download JSON</button><button id="download-html" type="button" class="btn secondary">Download HTML</button></div></div>
+      <p class="report-note">This audit checks the evidence in the selected files. A matched page does not prove that every feature or detail survived. Downloaded reports may include private file names and note titles.</p>
+      <div id="metrics" class="metrics" aria-label="Audit counts"></div>
+      <div id="warnings" class="warnings" hidden></div>
+      <div class="evidence-head"><h3>Evidence</h3><label for="filter">Status<select id="filter"><option value="all">All statuses</option><option value="preserved">Preserved</option><option value="changed">Changed</option><option value="missing">Missing</option><option value="unverified">Unverified</option></select></label></div>
+      <ol id="evidence" class="evidence" aria-label="Evidence items"></ol>
+      <p id="empty" class="report-note" hidden>No items match this filter.</p>
+      <div class="more-row" id="more-row" hidden><p id="shown"></p><button type="button" id="more" class="btn secondary">Show more evidence</button></div>
+    </section>
+    <section class="guide workbench" id="how-it-works" aria-labelledby="guide-title">
+      <div class="section-head"><div><p class="eyebrow"><span></span> 03 / Field guide</p><h2 id="guide-title">How it works</h2></div><p class="guide-summary">A check you can run before leaving the original workspace behind.</p></div>
+      <ol class="guide-steps">
+        <li><span aria-hidden="true">01</span><h3>Bring the original</h3><p>Select the ZIP from Notion’s <strong>HTML</strong> export. Keep an untouched copy of the export.</p></li>
+        <li><span aria-hidden="true">02</span><h3>Bring the migrated copy</h3><p>After importing into Obsidian, choose the vault folder or a ZIP containing its Markdown files.</p></li>
+        <li><span aria-hidden="true">03</span><h3>Review the evidence</h3><p>Check changed, missing, or unverified items first. Download the report when you need to share a finding.</p></li>
+      </ol>
+      <div class="faq" aria-labelledby="faq-title">
+        <h3 id="faq-title">Before you rely on a result</h3>
+        <details><summary>Does Exit Drill move or change my notes?</summary><p>No. It reads the selected files and writes neither input. Run the actual migration in Obsidian first, or use the sample kit to practice.</p></details>
+        <details><summary>What does “Unverified” mean?</summary><p>The selected files don’t provide enough evidence to make a confident decision. It does not mean the item was lost. Review it in the source and destination apps.</p></details>
+        <details><summary>Which details are out of scope?</summary><p>The audit looks for matching notes, local references, and matching attachment bytes. It does not certify database behavior, formatting, permissions, page history, or data that wasn’t in the export.</p></details>
+        <details><summary>Where do my files go?</summary><p>The comparison runs in this browser. It does not upload your selected files or ask for a login. Downloaded reports can contain private file names, note titles, and paths, so review them before sharing.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="site-foot"><span>Exit Drill · Open source</span><span>Independent project. Not affiliated with Notion or Obsidian.</span><a href="#top">Back to top ↑</a></footer>
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>
